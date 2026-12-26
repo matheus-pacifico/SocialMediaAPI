@@ -1,6 +1,5 @@
 package pacifico.mvm.trailblaze.model.reports;
 
-import java.io.Serializable;
 import java.util.Objects;
 
 import jakarta.persistence.Column;
@@ -13,9 +12,7 @@ import pacifico.mvm.trailblaze.model.User;
 
 @Entity
 @Table(schema = "reports")
-public final class UserReport extends AbstractReport implements Serializable {
-
-	private static final long serialVersionUID = 1L;
+public final class UserReport extends AbstractReport {
 
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT reports.ur_next_id()", insertable = false, updatable = false)

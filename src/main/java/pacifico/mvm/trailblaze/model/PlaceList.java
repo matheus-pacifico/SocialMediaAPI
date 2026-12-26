@@ -1,6 +1,5 @@
 package pacifico.mvm.trailblaze.model;
 
-import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -21,9 +20,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(schema = "places")
 @JsonInclude(content = Include.NON_NULL)
-public class PlaceList extends AbstractEntityList implements Serializable {
-
-	private static final long serialVersionUID = 1L;
+public class PlaceList extends AbstractEntityList {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT places.pl_next_id()", insertable = false, updatable = false)
