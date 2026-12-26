@@ -1,8 +1,8 @@
 package pacifico.mvm.trailblaze.model;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -21,8 +21,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.Min;
 
 @Entity
@@ -43,8 +41,7 @@ public class User implements Serializable {
 	private String name;
 
 	@Column(nullable = false)
-	@Temporal(TemporalType.DATE)
-	private Date birthday;
+	private LocalDate birthday;
     
 	private String photoPath;
 
@@ -200,11 +197,11 @@ public class User implements Serializable {
 		this.credential = credential;
 	}
 
-	public Date getBirthday() {
+	public LocalDate getBirthday() {
 		return birthday;
 	}
 
-	public void setBirthday(Date birthday) {
+	public void setBirthday(LocalDate birthday) {
 		this.birthday = birthday;
 	}
 
