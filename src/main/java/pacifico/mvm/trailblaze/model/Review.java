@@ -16,8 +16,8 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
 @Entity
-@Table(uniqueConstraints = @UniqueConstraint(name = "user_place", columnNames = {"user_id", "place_id"}))
-public class Rate implements Serializable {
+@Table(uniqueConstraints = @UniqueConstraint(name = "user_place_review", columnNames = {"user_id", "place_id"}))
+public class Review implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -34,7 +34,7 @@ public class Rate implements Serializable {
 	private String comment;
     
 	@Column(columnDefinition = "BOOLEAN DEFAULT FALSE", nullable = false)
-	private boolean userWerePresent;
+	private boolean wasPhysicallyPresent;
     
 	@Min(0)	
 	@Column(columnDefinition = "INT DEFAULT 0", insertable = false)
@@ -46,62 +46,62 @@ public class Rate implements Serializable {
 	
 	@ManyToOne
 	@JoinColumn(name = "user_id", columnDefinition = "BIGINT")
-	private User user;
+	private User author;
     
 	@Column(columnDefinition = "BIGINT DEFAULT get_now()", insertable = false, nullable = false)
 	private long createdAt;
     
-	@JsonIgnoreProperties(value = {"rates", "posts"}, allowSetters = true)
+	@JsonIgnoreProperties(value = {"reviews", "posts"}, allowSetters = true)
 	@ManyToOne(optional = false)
 	@JoinColumn(name = "place_id", columnDefinition = "BIGINT")
 	private Place place;
     
-	public Rate() {
+	public Review() {
 		
 	}
 
-	public Rate(long id, byte rating, String comment, boolean userWerePresent,
-			User user, Place place) {
+	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent,
+			User author, Place place) {
 		this.id = id;
 		this.rating = rating;
 		this.comment = comment;
-		this.userWerePresent = userWerePresent;
-		this.user = user;
+		this.wasPhysicallyPresent = wasPhysicallyPresent;
+		this.author = author;
 		this.place = place;
 	}
 
-	public Rate(long id, byte rating, String comment, boolean userWerePresent,
-			User user, Place place, long createdAt) {
+	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent,
+			User author, Place place, long createdAt) {
 		this.id = id;
 		this.rating = rating;
 		this.comment = comment;
-		this.userWerePresent = userWerePresent;
-		this.user = user;
+		this.wasPhysicallyPresent = wasPhysicallyPresent;
+		this.author = author;
 		this.place = place;
 		this.createdAt = createdAt;
 	}
 	
-	public Rate(long id, byte rating, String comment, boolean userWerePresent, int likes,
-			int dislikes, User user, Place place) {
+	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent, int likes,
+			int dislikes, User author, Place place) {
 		this.id = id;
 		this.rating = rating;
 		this.comment = comment;
-		this.userWerePresent = userWerePresent;
+		this.wasPhysicallyPresent = wasPhysicallyPresent;
 		this.likes = likes;
 		this.dislikes = dislikes;
-		this.user = user;
+		this.author = author;
 		this.place = place;
 	}
 
-	public Rate(long id, byte rating, String comment, boolean userWerePresent, int likes,
-			int dislikes, User user, Place place, long createdAt) {
+	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent, int likes,
+			int dislikes, User author, Place place, long createdAt) {
 		this.id = id;
 		this.rating = rating;
 		this.comment = comment;
-		this.userWerePresent = userWerePresent;
+		this.wasPhysicallyPresent = wasPhysicallyPresent;
 		this.likes = likes;
 		this.dislikes = dislikes;
-		this.user = user;
+		this.author = author;
 		this.place = place;
 		this.createdAt = createdAt;
 	}
@@ -130,20 +130,20 @@ public class Rate implements Serializable {
 		this.comment = comment;
 	}
 
-	public boolean isUserWerePresent() {
-		return userWerePresent;
+	public boolean isWasPhysicallyPresent() {
+		return wasPhysicallyPresent;
 	}
 
-	public void setUserWerePresent(boolean userWerePresent) {
-		this.userWerePresent = userWerePresent;
+	public void setWasPhysicallyPresent(boolean wasPhysicallyPresent) {
+		this.wasPhysicallyPresent = wasPhysicallyPresent;
 	}
 
-	public User getUser() {
-		return user;
+	public User getAuthor() {
+		return author;
 	}
 
-	public void setUser(User user) {
-		this.user = user;
+	public void setAuthor(User author) {
+		this.author = author;
 	}
 
 	public long getCreatedAt() {
@@ -191,7 +191,7 @@ public class Rate implements Serializable {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		Rate other = (Rate) obj;
+		Review other = (Review) obj;
 		return Objects.equals(id, other.id);
 	}
     

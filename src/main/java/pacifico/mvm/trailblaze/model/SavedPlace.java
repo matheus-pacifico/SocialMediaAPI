@@ -29,7 +29,7 @@ public class SavedPlace  implements Serializable {
 	@JoinColumn(name = "saved_by_id")
 	private User user;
 
-	@JsonIgnoreProperties({"rates", "posts"})
+	@JsonIgnoreProperties({"reviews", "posts"})
 	@ManyToOne
 	@MapsId("placeId")    
 	@JoinColumn(name = "place_id")

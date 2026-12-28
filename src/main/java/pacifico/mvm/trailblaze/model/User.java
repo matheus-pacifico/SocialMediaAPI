@@ -74,9 +74,9 @@ public class User implements Serializable {
 	@OneToMany(mappedBy = "user")
 	private List<Comment> comments;
 	
-	@JsonIgnoreProperties(value = {"user"}, allowSetters = true)
-	@OneToMany(mappedBy = "user")
-	private List<Rate> rates;
+	@JsonIgnoreProperties(value = {"author"}, allowSetters = true)
+	@OneToMany(mappedBy = "author")
+	private List<Review> reviews;
 	
 	@JsonIgnoreProperties(value = {"user"}, allowSetters = true)
 	@OneToMany(mappedBy = "user")
@@ -234,12 +234,12 @@ public class User implements Serializable {
 		this.notifications = notifications;
 	}
 
-	public List<Rate> getRates() {
-		return rates;
+	public List<Review> getReviews() {
+		return reviews;
 	}
 
-	public void setRates(List<Rate> rates) {
-		this.rates = rates;
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
 	}
 
 	public List<ReactionComment> getReactionComments() {

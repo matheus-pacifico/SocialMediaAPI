@@ -13,20 +13,20 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
-import pacifico.mvm.trailblaze.model.ids.ReactionRateId;
+import pacifico.mvm.trailblaze.model.ids.ReactionReviewId;
 
 @Entity
-public class ReactionRate implements Serializable {
+public class ReactionReview implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
 	@EmbeddedId
-	private ReactionRateId id;
+	private ReactionReviewId id;
 
 	@ManyToOne
-	@MapsId("rateId")
+	@MapsId("reviewId")
 	@JoinColumn(name = "rate_id")
-	private Rate rate;
+	private Review review;
 
 	@JsonIgnore
 	@ManyToOne
@@ -38,31 +38,31 @@ public class ReactionRate implements Serializable {
 	@Enumerated(EnumType.STRING)
 	private React react;
 
-	public ReactionRate() {
+	public ReactionReview() {
 
 	}
 
-	public ReactionRate(ReactionRateId id, Rate rate, User user, React react) {
+	public ReactionReview(ReactionReviewId id, Review review, User user, React react) {
 		this.id = id;
-		this.rate = rate;
+		this.review = review;
 		this.user = user;
 		this.react = react;
 	}
 
-	public ReactionRateId getId() {
+	public ReactionReviewId getId() {
 		return id;
 	}
 
-	public void setId(ReactionRateId id) {
+	public void setId(ReactionReviewId id) {
 		this.id = id;
 	}
 
-	public Rate getRate() {
-		return rate;
+	public Review getReview() {
+		return review;
 	}
 
-	public void setRate(Rate rate) {
-		this.rate = rate;
+	public void setReview(Review review) {
+		this.review = review;
 	}
 
 	public User getUser() {
@@ -94,7 +94,7 @@ public class ReactionRate implements Serializable {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		ReactionRate other = (ReactionRate) obj;
+		ReactionReview other = (ReactionReview) obj;
 		return Objects.equals(id, other.id);
 	}
 

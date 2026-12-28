@@ -57,11 +57,11 @@ public class Place implements Serializable {
 	
 	@Min(0)
 	@Column(columnDefinition = "INT DEFAULT 0")
-	private int rateCount;
+	private int reviewCount;
 	
 	@JsonIgnoreProperties({"place"})
 	@OneToMany(mappedBy = "place")
-	private List<Rate> rates;
+	private List<Review> reviews;
 
 	@JsonIgnoreProperties({"place"})
 	@OneToMany(mappedBy = "place")
@@ -146,12 +146,12 @@ public class Place implements Serializable {
 		this.providerPlaceId = providerPlaceId;
 	}
 
-	public List<Rate> getRates() {
-		return rates;
+	public List<Review> getReviews() {
+		return reviews;
 	}
 
-	public void setRates(List<Rate> rates) {
-		this.rates = rates;
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
 	}
 
 	public List<Post> getPosts() {

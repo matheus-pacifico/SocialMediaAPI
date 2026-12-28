@@ -7,7 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public class ReactionRateId implements Serializable {
+public class ReactionReviewId implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -15,15 +15,15 @@ public class ReactionRateId implements Serializable {
     private long userId;
 
     @Column(name = "rate_id", nullable = false)
-    private long rateId;
+    private long reviewId;
 	
-	public ReactionRateId() {
+	public ReactionReviewId() {
 			
 	}
 
-	public ReactionRateId(long userId, long rateId) {
+	public ReactionReviewId(long userId, long reviewId) {
 		this.userId = userId;
-		this.rateId = rateId;
+		this.reviewId = reviewId;
 	}
 
 	public long getUserId() {
@@ -34,17 +34,17 @@ public class ReactionRateId implements Serializable {
 		this.userId = userId;
 	}
 
-	public long getRateId() {
-		return rateId;
+	public long getReviewId() {
+		return reviewId;
 	}
 
-	public void setRateId(long rateId) {
-		this.rateId = rateId;
+	public void setReviewId(long reviewId) {
+		this.reviewId = reviewId;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(userId, rateId);
+		return Objects.hash(userId, reviewId);
 	}
 
 	@Override
@@ -55,8 +55,8 @@ public class ReactionRateId implements Serializable {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		ReactionRateId other = (ReactionRateId) obj;
-		return userId == other.userId && rateId == other.rateId;
+		ReactionReviewId other = (ReactionReviewId) obj;
+		return userId == other.userId && reviewId == other.reviewId;
 	}
 
 }
