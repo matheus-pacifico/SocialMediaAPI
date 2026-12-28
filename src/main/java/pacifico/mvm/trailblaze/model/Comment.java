@@ -61,6 +61,10 @@ public class Comment implements Serializable {
 	@ManyToOne
 	@JoinColumn(name = "root_comment_id", columnDefinition = "BIGINT")
 	private Comment rootComment;
+    
+	@ManyToOne
+	@JoinColumn(name = "parent_comment_id", columnDefinition = "BIGINT")
+	private Comment parentComment;
 	
 	public Comment() {
 		
@@ -73,15 +77,17 @@ public class Comment implements Serializable {
 		this.createdAt = createdAt;
 		this.post = post;
 		this.rootComment = null;
+		this.parentComment = null;
 	}
 	
-	public Comment(long id, String content, User user, long createdAt, Comment rootComment) {
+	public Comment(long id, String content, User user, long createdAt, Comment rootComment, Comment parentComment) {
 		this.id = id;
 		this.content = content;
 		this.user = user;
 		this.createdAt = createdAt;
 		this.post = null;
 		this.rootComment = rootComment;
+		this.parentComment = parentComment;
 	}
 	
 	public Comment(long id, String content, int likes, int dislikes, long createdAt, User user,
@@ -94,10 +100,10 @@ public class Comment implements Serializable {
 		this.user = user;
 		this.post = post;
 		this.rootComment = null;
+		this.parentComment = null;
 	}
 
-	public Comment(long id, String content, int likes, int dislikes, long createdAt, User user,
-			Post post, Comment rootComment) {
+	public Comment(long id, String content, int likes, int dislikes, long createdAt, User user, Comment rootComment, Comment parentComment) {
 		this.id = id;
 		this.content = content;
 		this.likes = likes;
@@ -105,6 +111,7 @@ public class Comment implements Serializable {
 		this.createdAt = createdAt;
 		this.user = user;
 		this.rootComment = rootComment;
+		this.parentComment = parentComment;
 		this.post = null;
 	}
 	
@@ -170,6 +177,14 @@ public class Comment implements Serializable {
 
 	public void setRootComment(Comment rootComment) {
 		this.rootComment = rootComment;
+	}
+
+	public Comment getParentComment() {
+		return parentComment;
+	}
+
+	public void setParentComment(Comment parentComment) {
+		this.parentComment = parentComment;
 	}
 
 	public List<ReactionComment> getReactionComments() {
