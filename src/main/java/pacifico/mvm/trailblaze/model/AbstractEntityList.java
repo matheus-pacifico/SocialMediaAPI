@@ -5,6 +5,7 @@ import java.io.Serializable;
 import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MappedSuperclass;
@@ -14,6 +15,10 @@ public abstract class AbstractEntityList implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	@Id
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
+	protected long id;
+	
 	@Column(length = 42, nullable = false)
 	protected String name;
 	
@@ -29,10 +34,19 @@ public abstract class AbstractEntityList implements Serializable {
 		
 	}
 
-	public AbstractEntityList(String name, Privacy privacy, User creator) {
+	public AbstractEntityList(long id, String name, Privacy privacy, User creator) {
+		this.id = id;
 		this.name = name;
 		this.privacy = privacy;
 		this.creator = creator;
+	}
+
+	public long getId() {
+		return id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
 	}
 
 	public String getName() {

@@ -2,9 +2,7 @@ package pacifico.mvm.trailblaze.model.reports;
 
 import java.util.Objects;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import pacifico.mvm.trailblaze.model.Comment;
@@ -12,10 +10,6 @@ import pacifico.mvm.trailblaze.model.User;
 
 @Entity
 public final class CommentReport extends AbstractReport {
-
-	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
 	
 	@ManyToOne
 	@JoinColumn(name = "comment_id", columnDefinition = "BIGINT", nullable = false, updatable = false)
@@ -26,17 +20,8 @@ public final class CommentReport extends AbstractReport {
 	}
 	
 	public CommentReport(long id, String description, long reportedAt, ReportReason reportReason, User user, Comment comment) {
-		super(description, reportedAt, reportReason, user);
-		this.id = id;
+		super(id, description, reportedAt, reportReason, user);
 		this.comment = comment;
-	}
-
-	public long getId() {
-		return id;
-	}
-
-	public void setId(long id) {
-		this.id = id;
 	}
 
 	public Comment getComment() {
@@ -63,5 +48,5 @@ public final class CommentReport extends AbstractReport {
 		CommentReport other = (CommentReport) obj;
 		return id == other.id;
 	}
-
+	
 }

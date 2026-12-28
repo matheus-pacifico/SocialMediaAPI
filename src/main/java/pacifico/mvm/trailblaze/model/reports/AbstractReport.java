@@ -5,6 +5,7 @@ import java.io.Serializable;
 import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MappedSuperclass;
@@ -14,6 +15,10 @@ import pacifico.mvm.trailblaze.model.User;
 public abstract class AbstractReport implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	@Id
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
+	protected long id;
 	
 	@Column(length=350, nullable = false, updatable = false)
 	protected String description;
@@ -33,11 +38,20 @@ public abstract class AbstractReport implements Serializable {
 		
 	}
 
-	public AbstractReport(String description, long reportedAt, ReportReason reportReason, User user) {
+	public AbstractReport(long id, String description, long reportedAt, ReportReason reportReason, User user) {
+		this.id = id;
 		this.description = description;
 		this.reportedAt = reportedAt;
 		this.reportReason = reportReason;
 		this.user = user;
+	}
+
+	public long getId() {
+		return id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
 	}
 
 	public String getDescription() {

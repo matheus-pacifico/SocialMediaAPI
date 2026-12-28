@@ -8,10 +8,8 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
@@ -19,10 +17,6 @@ import jakarta.persistence.ManyToMany;
 @Entity
 @JsonInclude(content = Include.NON_NULL)
 public class PostList extends AbstractEntityList {
-	
-	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
 	
 	@JsonIgnoreProperties({"user"})
 	@ManyToMany(fetch = FetchType.EAGER)
@@ -41,16 +35,7 @@ public class PostList extends AbstractEntityList {
 	}
 
 	public PostList(long id, String name, Privacy privacy, User creator) {
-		super(name, privacy, creator);
-		this.id = id;
-	}
-
-	public long getId() {
-		return id;
-	}
-
-	public void setId(long id) {
-		this.id = id;
+		super(id, name, privacy, creator);
 	}
 
 	public Set<SavedPost> getSavedPosts() {
