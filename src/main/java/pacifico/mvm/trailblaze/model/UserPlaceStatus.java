@@ -13,58 +13,59 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
-import pacifico.mvm.trailblaze.model.ids.UserPlaceClassificationId;
+import pacifico.mvm.trailblaze.model.ids.UserPlaceStatusId;
 
 @Entity
-public class UserPlaceClassification implements Serializable {
+public class UserPlaceStatus implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	@EmbeddedId
-	private UserPlaceClassificationId id;
+	private UserPlaceStatusId id;
 
-	@JsonIgnoreProperties(value = {"placeClassifications"})
+	@JsonIgnoreProperties(value = {"userPlaceStatuses"})
 	@ManyToOne
 	@MapsId("userId")
 	@JoinColumn(name = "user_id")
 	private User user;
 
-	@JsonIgnoreProperties({"rates"})
+	@JsonIgnoreProperties({"userPlaceStatuses"})
 	@ManyToOne
 	@MapsId("placeId")
 	@JoinColumn(name = "place_id")
 	private Place place;
 
 	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 30)
-	private PlaceClassification classification;
+	@Column(nullable = false, length = 15)
+	private VisitStatus visitStatus;
 
 	@Column(columnDefinition = "BIGINT DEFAULT get_now()", insertable = false, nullable = false, updatable = false)
 	private long createdAt;
 
-	public UserPlaceClassification() {
+	public UserPlaceStatus() {
+
 	}
 
-	public UserPlaceClassification(UserPlaceClassificationId id, User user, Place place, PlaceClassification classification) {
+	public UserPlaceStatus(UserPlaceStatusId id, User user, Place place, VisitStatus visitStatus) {
 		this.id = id;
 		this.user = user;
 		this.place = place;
-		this.classification = classification;
+		this.visitStatus = visitStatus;
 	}
 
-	public UserPlaceClassification(UserPlaceClassificationId id, User user, Place place, PlaceClassification classification, long createdAt) {
+	public UserPlaceStatus(UserPlaceStatusId id, User user, Place place, VisitStatus visitStatus, long createdAt) {
 		this.id = id;
 		this.user = user;
 		this.place = place;
-		this.classification = classification;
+		this.visitStatus = visitStatus;
 		this.createdAt = createdAt;
 	}
 
-	public UserPlaceClassificationId getId() {
+	public UserPlaceStatusId getId() {
 		return id;
 	}
 
-	public void setId(UserPlaceClassificationId id) {
+	public void setId(UserPlaceStatusId id) {
 		this.id = id;
 	}
 
@@ -84,12 +85,12 @@ public class UserPlaceClassification implements Serializable {
 		this.place = place;
 	}
 
-	public PlaceClassification getClassify() {
-		return classification;
+	public VisitStatus getVisitStatus() {
+		return visitStatus;
 	}
 
-	public void setClassify(PlaceClassification classification) {
-		this.classification = classification;
+	public void setVisitStatus(VisitStatus visitStatus) {
+		this.visitStatus = visitStatus;
 	}
 
 	public long getCreatedAt() {
@@ -113,7 +114,7 @@ public class UserPlaceClassification implements Serializable {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		UserPlaceClassification other = (UserPlaceClassification) obj;
+		UserPlaceStatus other = (UserPlaceStatus) obj;
 		return Objects.equals(id, other.id);
 	}
 

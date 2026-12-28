@@ -120,7 +120,19 @@ public class User implements Serializable {
 
 	@JsonIgnoreProperties(value = {"user"}, allowSetters = true)
 	@OneToMany(mappedBy = "user")
-	private List<UserPlaceClassification> placeClassifications = new ArrayList<>();
+	private List<UserPlaceStatus> userPlaceStatuses = new ArrayList<>();
+
+	@JsonIgnoreProperties(value = {"user"}, allowSetters = true)
+	@OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
+	private List<FavoritePlace> favoritePlaces = new ArrayList<>();
+
+	@JsonIgnoreProperties(value = {"creator"}, allowSetters = true)
+	@OneToMany(mappedBy = "creator")
+	private List<Trip> trips = new ArrayList<>();
+
+	@JsonIgnoreProperties(value = {"creator"}, allowSetters = true)
+	@OneToMany(mappedBy = "creator")
+	private List<Tour> tours = new ArrayList<>();
 	
 	@JsonIgnoreProperties(value = {"user"})
 	@OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
@@ -302,12 +314,36 @@ public class User implements Serializable {
 		this.savedPlaces = savedPlaces;
 	}
 
-	public List<UserPlaceClassification> getPlaceClassifications() {
-		return placeClassifications;
+	public List<UserPlaceStatus> getPlaceStatuses() {
+		return userPlaceStatuses;
 	}
 
-	public void setPlaceClassifications(List<UserPlaceClassification> placeClassifications) {
-		this.placeClassifications = placeClassifications;
+	public void setPlaceStatuses(List<UserPlaceStatus> userPlaceStatuses) {
+		this.userPlaceStatuses = userPlaceStatuses;
+	}
+
+	public List<FavoritePlace> getFavoritePlaces() {
+		return favoritePlaces;
+	}
+
+	public void setFavoritePlaces(List<FavoritePlace> favoritePlaces) {
+		this.favoritePlaces = favoritePlaces;
+	}
+
+	public List<Trip> getTrips() {
+		return trips;
+	}
+
+	public void setTrips(List<Trip> trips) {
+		this.trips = trips;
+	}
+
+	public List<Tour> getTours() {
+		return tours;
+	}
+
+	public void setTours(List<Tour> tours) {
+		this.tours = tours;
 	}
 
 	@Override

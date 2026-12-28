@@ -66,7 +66,17 @@ public class Post implements Serializable {
 	@ManyToOne
 	@JoinColumn(name = "place_id", columnDefinition = "BIGINT")
 	private Place place;
-    
+
+	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
+	@ManyToOne
+	@JoinColumn(name = "exclusive_trip_id")
+	private Trip exclusiveTrip;
+
+	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
+	@ManyToOne
+	@JoinColumn(name = "exclusive_tour_id")
+	private Tour exclusiveTour;
+
 	@JsonIgnoreProperties(value = {"post"}, allowSetters = true)
 	@OneToMany(mappedBy = "post", fetch = FetchType.EAGER)
 	private Set<Media> medias = new HashSet<>();
@@ -177,6 +187,22 @@ public class Post implements Serializable {
 
 	public void setPlace(Place place) {
 		this.place = place;
+	}
+
+	public Trip getExclusiveTrip() {
+		return exclusiveTrip;
+	}
+
+	public void setExclusiveTrip(Trip exclusiveTrip) {
+		this.exclusiveTrip = exclusiveTrip;
+	}
+
+	public Tour getExclusiveTour() {
+		return exclusiveTour;
+	}
+
+	public void setExclusiveTour(Tour exclusiveTour) {
+		this.exclusiveTour = exclusiveTour;
 	}
 
 	public List<Comment> getComments() {

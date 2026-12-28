@@ -7,20 +7,21 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public class UserPlaceClassificationId implements Serializable {
+public class UserPlaceStatusId implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	@Column(name = "user_id", columnDefinition = "BIGINT", nullable = false)
+	@Column(name = "user_id", nullable = false)
 	private long userId;
 
-	@Column(name = "place_id", columnDefinition = "BIGINT", nullable = false)
+	@Column(name = "place_id", nullable = false)
 	private long placeId;
 
-	public UserPlaceClassificationId() {
+	public UserPlaceStatusId() {
+
 	}
 
-	public UserPlaceClassificationId(long userId, long placeId) {
+	public UserPlaceStatusId(long userId, long placeId) {
 		this.userId = userId;
 		this.placeId = placeId;
 	}
@@ -54,9 +55,8 @@ public class UserPlaceClassificationId implements Serializable {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		UserPlaceClassificationId other = (UserPlaceClassificationId) obj;
+		UserPlaceStatusId other = (UserPlaceStatusId) obj;
 		return userId == other.userId && placeId == other.placeId;
 	}
 
 }
-

@@ -7,6 +7,7 @@ import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -43,6 +44,12 @@ public class Place implements Serializable {
 	
 	@Column(length = 90)
 	private String name;
+
+	@Column(length = 40)
+	private String provider;
+
+	@Column(length = 160)
+	private String providerPlaceId;
 	
 	@Min(0)	
 	@Column(columnDefinition = "INT DEFAULT 0")
@@ -62,7 +69,11 @@ public class Place implements Serializable {
 
 	@JsonIgnoreProperties({"place"})
 	@OneToMany(mappedBy = "place")
-	private List<UserPlaceClassification> classifications;
+	private List<UserPlaceStatus> userPlaceStatuses;
+
+	@JsonIgnoreProperties(value = {"place"}, allowSetters = true)
+	@OneToMany(mappedBy = "place", cascade = CascadeType.REMOVE)
+	private List<FavoritePlace> favorites;
 	
 	public Place() {
 	
@@ -79,6 +90,12 @@ public class Place implements Serializable {
 		this.latitude = latitude;
 		this.longitude = longitude;
 		this.name = name;
+	}
+
+	public Place(long id, BigDecimal latitude, BigDecimal longitude, String name, String provider, String providerPlaceId) {
+		this(id, latitude, longitude, name);
+		this.provider = provider;
+		this.providerPlaceId = providerPlaceId;
 	}
 
 	public long getId() {
@@ -113,6 +130,22 @@ public class Place implements Serializable {
 		this.name = name;
 	}
 
+	public String getProvider() {
+		return provider;
+	}
+
+	public void setProvider(String provider) {
+		this.provider = provider;
+	}
+
+	public String getProviderPlaceId() {
+		return providerPlaceId;
+	}
+
+	public void setProviderPlaceId(String providerPlaceId) {
+		this.providerPlaceId = providerPlaceId;
+	}
+
 	public List<Rate> getRates() {
 		return rates;
 	}
@@ -129,12 +162,20 @@ public class Place implements Serializable {
 		this.posts = posts;
 	}
 
-	public List<UserPlaceClassification> getClassifications() {
-		return classifications;
+	public List<UserPlaceStatus> getPlaceStatuses() {
+		return userPlaceStatuses;
 	}
 
-	public void setClassifications(List<UserPlaceClassification> classifications) {
-		this.classifications = classifications;
+	public void setPlaceStatuses(List<UserPlaceStatus> userPlaceStatuses) {
+		this.userPlaceStatuses = userPlaceStatuses;
+	}
+
+	public List<FavoritePlace> getFavorites() {
+		return favorites;
+	}
+
+	public void setFavorites(List<FavoritePlace> favorites) {
+		this.favorites = favorites;
 	}
 
 	@Override

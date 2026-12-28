@@ -3,7 +3,6 @@ package pacifico.mvm.trailblaze.model.reports;
 import java.util.Objects;
 
 import jakarta.persistence.Entity;
-
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import pacifico.mvm.trailblaze.model.Post;

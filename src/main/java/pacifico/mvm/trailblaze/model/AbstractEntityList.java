@@ -24,7 +24,7 @@ public abstract class AbstractEntityList implements Serializable {
 	
 	@Column(columnDefinition = "varchar(8) default 'PRIVATE'", nullable = false)
 	@Enumerated(EnumType.STRING)
-	protected Privacy privacy;
+	protected Privacy privacy = Privacy.PRIVATE;
 	
 	@ManyToOne(optional = false)
 	@JoinColumn(name = "creator_id")
