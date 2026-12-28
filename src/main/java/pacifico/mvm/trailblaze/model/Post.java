@@ -25,18 +25,17 @@ import jakarta.validation.constraints.Min;
 
 @Entity
 @Table(
-		schema = "posts", 
-		indexes = {
-				@Index(name = "idx_post_code", columnList = "postCode", unique = true),
-				@Index(name = "idx_caption_search", columnList = "caption")
-		}
+	indexes = {
+			@Index(name = "idx_post_code", columnList = "postCode", unique = true),
+			@Index(name = "idx_caption_search", columnList = "caption")
+	}
 )
 public class Post implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT posts.p_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Column(nullable = false)

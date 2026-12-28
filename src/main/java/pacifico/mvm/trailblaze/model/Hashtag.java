@@ -17,7 +17,6 @@ import jakarta.validation.constraints.Min;
 
 @Entity
 @Table(
-		schema = "posts", 
 		indexes = @Index(name = "idx_tag", columnList = "tag", unique = true)
 )
 public class Hashtag implements Serializable {
@@ -25,7 +24,7 @@ public class Hashtag implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT posts.h_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Column(length = 30, nullable = false)
@@ -37,7 +36,6 @@ public class Hashtag implements Serializable {
 
 	@ManyToMany
 	@JoinTable(
-			schema = "posts",
 			name = "POST_HASHTAG",
 			joinColumns = @JoinColumn(name = "hashtag_id", columnDefinition = "BIGINT"),
 			inverseJoinColumns = @JoinColumn(name = "post_id", columnDefinition = "BIGINT"),

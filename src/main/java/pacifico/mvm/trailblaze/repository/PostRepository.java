@@ -10,7 +10,7 @@ import pacifico.mvm.trailblaze.model.Post;
 
 public interface PostRepository extends JpaRepository<Post, Long> {
     
-    @Query(value = "SELECT postData FROM posts.find_by_post_code(:postCode)", nativeQuery = true)
+    @Query(value = "SELECT postData FROM find_by_post_code(:postCode)", nativeQuery = true)
     public Optional<String> findByPostCode(@Param("postCode") String postCode);
     
 }

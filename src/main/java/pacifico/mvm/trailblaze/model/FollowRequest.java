@@ -11,11 +11,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
-import jakarta.persistence.Table;
 import pacifico.mvm.trailblaze.model.ids.FollowRequestId;
 
 @Entity
-@Table(schema = "users")
 public class FollowRequest implements Serializable {
 
 	private static final long serialVersionUID = 1L;

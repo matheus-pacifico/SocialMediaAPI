@@ -19,7 +19,6 @@ import jakarta.validation.constraints.Min;
 
 @Entity
 @Table(
-		schema = "places", 
 		indexes = {
 				@Index(name = "idx_lat_lon", columnList = "latitude, longitude"),
 				@Index(name = "idx_name", columnList = "name")
@@ -31,7 +30,7 @@ public class Place implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT places.p_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Min(-90) @Max(90)

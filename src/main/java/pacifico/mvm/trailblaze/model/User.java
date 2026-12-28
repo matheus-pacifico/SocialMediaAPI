@@ -24,14 +24,14 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 
 @Entity
-@Table(schema = "users", name = "\"user\"")
+@Table(name = "\"user\"")
 public class User implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
 	@Id
 	@JsonProperty(access = Access.WRITE_ONLY)
-	@Column(columnDefinition = "BIGINT DEFAULT users.u_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Column(length = 30, unique = true, nullable = false)

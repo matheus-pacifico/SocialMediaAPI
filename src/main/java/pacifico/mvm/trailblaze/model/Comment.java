@@ -15,18 +15,16 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 import pacifico.mvm.trailblaze.model.reports.CommentReport;
 
 @Entity
-@Table(schema = "posts")
 public class Comment implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT posts.c_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Column(length = 450, updatable = false, nullable = false)

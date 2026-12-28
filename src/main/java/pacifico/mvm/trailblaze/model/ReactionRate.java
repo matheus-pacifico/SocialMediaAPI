@@ -13,11 +13,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
-import jakarta.persistence.Table;
 import pacifico.mvm.trailblaze.model.ids.ReactionRateId;
 
 @Entity
-@Table(schema = "places")
 public class ReactionRate implements Serializable {
 	
 	private static final long serialVersionUID = 1L;

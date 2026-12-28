@@ -10,17 +10,15 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
 import pacifico.mvm.trailblaze.model.User;
 
 @Entity
-@Table(schema = "reports")
 public class BugReport implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT reports.br_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Column(length=350, updatable = false, nullable = false)

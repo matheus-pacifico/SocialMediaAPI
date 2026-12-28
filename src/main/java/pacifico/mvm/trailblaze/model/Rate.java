@@ -16,13 +16,13 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
 @Entity
-@Table(schema = "places", uniqueConstraints = @UniqueConstraint(name = "user_place", columnNames = {"user_id", "place_id"}))
+@Table(uniqueConstraints = @UniqueConstraint(name = "user_place", columnNames = {"user_id", "place_id"}))
 public class Rate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT places.r_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Min(1)

@@ -13,18 +13,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 
 @Entity
-@Table(schema = "users")
 public class Credential implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
 	@Id
 	@JsonIgnore
-	@Column(columnDefinition = "BIGINT DEFAULT users.c_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Email

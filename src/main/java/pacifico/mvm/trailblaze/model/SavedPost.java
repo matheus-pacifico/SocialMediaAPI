@@ -13,11 +13,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
-import jakarta.persistence.Table;
 import pacifico.mvm.trailblaze.model.ids.SavedPostId;
 
 @Entity
-@Table(schema = "users")
 public class SavedPost implements Serializable {
 	
 	private static final long serialVersionUID = 1L;

@@ -15,21 +15,18 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
 
 @Entity
-@Table(schema = "posts")
 @JsonInclude(content = Include.NON_NULL)
 public class PostList extends AbstractEntityList {
 	
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT posts.pl_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@JsonIgnoreProperties({"user"})
 	@ManyToMany(fetch = FetchType.EAGER)
 	@JoinTable(
-			schema = "posts",
 			name="SAVED_POST_LIST_POST",
 			joinColumns = @JoinColumn(name="post_list_id", columnDefinition = "BIGINT"),
 			inverseJoinColumns = {   

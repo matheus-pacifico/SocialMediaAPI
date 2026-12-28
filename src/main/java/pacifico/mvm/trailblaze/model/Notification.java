@@ -14,16 +14,14 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
 
 @Entity
-@Table(schema = "users")
 public class Notification implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT users.n_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@Column(length = 160)

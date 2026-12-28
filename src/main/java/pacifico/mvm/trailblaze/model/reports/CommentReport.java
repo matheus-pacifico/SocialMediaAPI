@@ -7,16 +7,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
 import pacifico.mvm.trailblaze.model.Comment;
 import pacifico.mvm.trailblaze.model.User;
 
 @Entity
-@Table(schema = "reports")
 public final class CommentReport extends AbstractReport {
 
 	@Id
-	@Column(columnDefinition = "BIGINT DEFAULT reports.cr_next_id()", insertable = false, updatable = false)
+	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private long id;
 	
 	@ManyToOne
