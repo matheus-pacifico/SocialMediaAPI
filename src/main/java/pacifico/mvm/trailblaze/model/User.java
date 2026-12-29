@@ -7,9 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonProperty.Access;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -30,7 +31,7 @@ public class User implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@JsonProperty(access = Access.WRITE_ONLY)
+	@Generated(event = EventType.INSERT)
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private Long id;
 	
@@ -62,7 +63,7 @@ public class User implements Serializable {
 	@Column(columnDefinition = "INT DEFAULT 0", insertable = false, nullable = false)
 	private int postCount;
 	
-	@JsonIgnoreProperties(value = {"password", "user"}, allowSetters = true)
+	@JsonIgnoreProperties(value = {"passwordHash", "user"}, allowSetters = true)
 	@OneToOne(mappedBy = "user", fetch = FetchType.LAZY, optional = false)
 	private Credential credential;
 

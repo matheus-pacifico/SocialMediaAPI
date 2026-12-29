@@ -3,17 +3,23 @@ package pacifico.mvm.trailblaze.model;
 import java.io.Serializable;
 import java.util.Objects;
 
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
+import jakarta.persistence.Table;
 import pacifico.mvm.trailblaze.model.ids.FollowRequestId;
 
 @Entity
+@Table(indexes = @Index(name = "idx_follow_request_receiver", columnList = "receiver_id"))
 public class FollowRequest implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -33,6 +39,7 @@ public class FollowRequest implements Serializable {
 	@JoinColumn(name = "receiver_id", nullable = false, updatable = false)
 	private User receiver;	
     
+	@Generated(event = EventType.INSERT)
 	@Column(columnDefinition = "BIGINT DEFAULT get_now()", insertable = false, nullable = false, updatable = false)
 	private long requestedAt;
 

@@ -3,7 +3,9 @@ package pacifico.mvm.trailblaze.model;
 import java.io.Serializable;
 import java.util.Objects;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+
 import com.fasterxml.jackson.annotation.JsonIncludeProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonProperty.Access;
@@ -21,7 +23,7 @@ public class Credential implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@JsonIgnore
+	@Generated(event = EventType.INSERT)
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
 	private Long id;
 	
@@ -30,8 +32,8 @@ public class Credential implements Serializable {
 	private String email;
 
 	@JsonProperty(access = Access.WRITE_ONLY)
-	@Column(nullable = false)
-	private String password;
+	@Column(nullable = false, length = 255)
+	private String passwordHash;
 	
 	@Column(columnDefinition = "BOOLEAN DEFAULT FALSE", insertable = false, nullable = false)
 	private boolean isEmailVerified;
@@ -45,24 +47,22 @@ public class Credential implements Serializable {
 		
 	}
 	
-	public Credential(Long id, String email, String password, User user) {
+	public Credential(Long id, String email, String passwordHash, User user) {
 		this.id = id;
 		this.email = email;
-		this.password = password;
+		this.passwordHash = passwordHash;
 		this.user = user;
 	}
 	
-	public Credential(Long id, String email, String password, boolean isEmailVerified, User user) {
+	public Credential(Long id, String email, String passwordHash, boolean isEmailVerified, User user) {
 		this.id = id;
 		this.email = email;
-		this.password = password;
+		this.passwordHash = passwordHash;
 		this.isEmailVerified = isEmailVerified;
 		this.user = user;
 	}
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+
 	
 	public User getUser() {
 		return user;
@@ -80,8 +80,12 @@ public class Credential implements Serializable {
 		this.email = email;
 	}
 
-	public void setPassword(String password) {
-		this.password = password;
+	public String getPasswordHash() {
+    return passwordHash;
+}
+
+	public void setPasswordHash(String passwordHash) {
+		this.passwordHash = passwordHash;
 	}
 
 	public boolean isEmailVerified() {
