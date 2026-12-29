@@ -27,7 +27,7 @@ public abstract class AbstractEntityList implements Serializable {
 	protected Privacy privacy = Privacy.PRIVATE;
 	
 	@ManyToOne(optional = false)
-	@JoinColumn(name = "creator_id")
+	@JoinColumn(name = "creator_id", columnDefinition = "BIGINT")
 	protected User creator;
 
 	public AbstractEntityList() {

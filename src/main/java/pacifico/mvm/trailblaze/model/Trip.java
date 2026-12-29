@@ -38,7 +38,7 @@ public class Trip implements Serializable {
 
 	@JsonIgnoreProperties(value = {"trips"}, allowSetters = true)
 	@ManyToOne(optional = false)
-	@JoinColumn(name = "creator_id", nullable = false, updatable = false)
+	@JoinColumn(name = "creator_id", columnDefinition = "BIGINT", updatable = false)
 	private User creator;
 
 	@JsonIgnoreProperties(value = {"trip"}, allowSetters = true)

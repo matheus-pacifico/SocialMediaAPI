@@ -38,12 +38,12 @@ public class Tour implements Serializable {
 	
 	@JsonIgnoreProperties(value = {"tours"}, allowSetters = true)
 	@ManyToOne(optional = false)
-	@JoinColumn(name = "creator_id", nullable = false, updatable = false)
+	@JoinColumn(name = "creator_id", columnDefinition = "BIGINT", updatable = false)
 	private User creator;
 
 	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
 	@ManyToOne
-	@JoinColumn(name = "exclusive_trip_id")
+	@JoinColumn(name = "exclusive_trip_id", columnDefinition = "BIGINT")
 	private Trip exclusiveTrip;
 
 	@JsonIgnoreProperties(value = {"tour"}, allowSetters = true)

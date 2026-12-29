@@ -22,16 +22,16 @@ public class TourItem implements Serializable {
 
 	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
 	@ManyToOne(optional = false)
-	@JoinColumn(name = "tour_id", nullable = false, updatable = false)
+	@JoinColumn(name = "tour_id", columnDefinition = "BIGINT", updatable = false)
 	private Tour tour;
 
 	@JsonIgnoreProperties(value = {"exclusiveTour"}, allowSetters = true)
 	@ManyToOne
-	@JoinColumn(name = "post_id")
+	@JoinColumn(name = "post_id", columnDefinition = "BIGINT")
 	private Post post;
 
 	@ManyToOne
-	@JoinColumn(name = "place_id")
+	@JoinColumn(name = "place_id", columnDefinition = "BIGINT")
 	private Place place;
 
 	@Column(nullable = false)

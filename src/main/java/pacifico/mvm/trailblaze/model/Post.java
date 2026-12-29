@@ -69,12 +69,12 @@ public class Post implements Serializable {
 
 	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
 	@ManyToOne
-	@JoinColumn(name = "exclusive_trip_id")
+	@JoinColumn(name = "exclusive_trip_id", columnDefinition = "BIGINT")
 	private Trip exclusiveTrip;
 
 	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
 	@ManyToOne
-	@JoinColumn(name = "exclusive_tour_id")
+	@JoinColumn(name = "exclusive_tour_id", columnDefinition = "BIGINT")
 	private Tour exclusiveTour;
 
 	@JsonIgnoreProperties(value = {"post"}, allowSetters = true)

@@ -22,21 +22,21 @@ public class TripItem implements Serializable {
 
 	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
 	@ManyToOne(optional = false)
-	@JoinColumn(name = "trip_id", nullable = false, updatable = false)
+	@JoinColumn(name = "trip_id", columnDefinition = "BIGINT", updatable = false)
 	private Trip trip;
 
 	@JsonIgnoreProperties(value = {"items", "exclusiveTrip"}, allowSetters = true)
 	@ManyToOne
-	@JoinColumn(name = "post_id")
+	@JoinColumn(name = "post_id", columnDefinition = "BIGINT")
 	private Post post;
 
 	@ManyToOne
-	@JoinColumn(name = "place_id")
+	@JoinColumn(name = "place_id", columnDefinition = "BIGINT")
 	private Place place;
 
 	@JsonIgnoreProperties(value = {"items", "exclusiveTrip"}, allowSetters = true)
 	@ManyToOne
-	@JoinColumn(name = "tour_id")
+	@JoinColumn(name = "tour_id", columnDefinition = "BIGINT")
 	private Tour tour;
 
 	@Column(nullable = false)
