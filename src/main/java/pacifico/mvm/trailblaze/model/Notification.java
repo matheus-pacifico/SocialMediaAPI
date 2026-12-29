@@ -22,7 +22,7 @@ public class Notification implements Serializable {
 
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Column(length = 160)
 	private String resource;
@@ -54,7 +54,7 @@ public class Notification implements Serializable {
 		
 	}
 
-	public Notification(long id, String resource, boolean read, long createdAt, URI uri, User actor,
+	public Notification(Long id, String resource, boolean read, long createdAt, URI uri, User actor,
 			NotificationType notificationType, User recipient) {
 		this.id = id;
 		this.resource = resource;
@@ -65,7 +65,7 @@ public class Notification implements Serializable {
 		this.recipient = recipient;
 	}
 
-	public Notification(long id, String resource, boolean read, long createdAt, URI uri,
+	public Notification(Long id, String resource, boolean read, long createdAt, URI uri,
 			NotificationType notificationType, User recipient) {
 		this.id = id;
 		this.resource = resource;
@@ -76,7 +76,7 @@ public class Notification implements Serializable {
 		this.recipient = recipient;
 	}
 
-	public Notification(long id, String resource, boolean read, long createdAt, NotificationType notificationType,
+	public Notification(Long id, String resource, boolean read, long createdAt, NotificationType notificationType,
 			User recipient) {
 		this.id = id;
 		this.resource = resource;
@@ -86,11 +86,11 @@ public class Notification implements Serializable {
 		this.recipient = recipient;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 

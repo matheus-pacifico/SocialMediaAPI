@@ -12,33 +12,33 @@ public class SavedPlaceId implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Column(name = "saved_by_id", nullable = false)
-	private long savedByUserId;
+	private Long savedByUserId;
 
 	@Column(name = "place_id", nullable = false)
-	private long placeId;
+	private Long placeId;
 	
 	public SavedPlaceId() {
 		
 	}
 
-	public SavedPlaceId(long savedByUserId, long placeId) {
+	public SavedPlaceId(Long savedByUserId, Long placeId) {
 		this.savedByUserId = savedByUserId;
 		this.placeId = placeId;
 	}
 
-	public long getSavedByUserId() {
+	public Long getSavedByUserId() {
 		return savedByUserId;
 	}
 
-	public void setSavedByUserId(long savedByUserId) {
+	public void setSavedByUserId(Long savedByUserId) {
 		this.savedByUserId = savedByUserId;
 	}
 
-	public long getPlaceId() {
+	public Long getPlaceId() {
 		return placeId;
 	}
 
-	public void setPlaceId(long placeId) {
+	public void setPlaceId(Long placeId) {
 		this.placeId = placeId;
 	}
 
@@ -56,7 +56,7 @@ public class SavedPlaceId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		SavedPlaceId other = (SavedPlaceId) obj;
-		return savedByUserId == other.savedByUserId && placeId == other.placeId;
+		return Objects.equals(savedByUserId, other.savedByUserId) && Objects.equals(placeId, other.placeId);
 	}
 
 }

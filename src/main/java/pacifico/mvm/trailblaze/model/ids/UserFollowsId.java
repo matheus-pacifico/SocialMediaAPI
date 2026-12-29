@@ -12,33 +12,33 @@ public class UserFollowsId implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	@Column(name = "follower_id", nullable = false)
-	private long followerId;
+	private Long followerId;
 
 	@Column(name = "followed_id", nullable = false)
-	private long followedId;
+	private Long followedId;
 
 	public UserFollowsId() {
 		
 	}
 
-	public UserFollowsId(long followerId, long followedId) {
+	public UserFollowsId(Long followerId, Long followedId) {
 		this.followerId = followerId;
 		this.followedId = followedId;
 	}
 
-	public long getFollowerId() {
+	public Long getFollowerId() {
 		return followerId;
 	}
 
-	public void setFollowerId(long followerId) {
+	public void setFollowerId(Long followerId) {
 		this.followerId = followerId;
 	}
 
-	public long getFollowedId() {
+	public Long getFollowedId() {
 		return followedId;
 	}
 
-	public void setFollowedId(long followedId) {
+	public void setFollowedId(Long followedId) {
 		this.followedId = followedId;
 	}
 
@@ -56,7 +56,7 @@ public class UserFollowsId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		UserFollowsId other = (UserFollowsId) obj;
-		return followerId == other.followerId && followedId == other.followedId;
+		return Objects.equals(followerId, other.followerId) && Objects.equals(followedId, other.followedId);
 	}
 
 }

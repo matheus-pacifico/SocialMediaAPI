@@ -34,7 +34,7 @@ public class PlaceList extends AbstractEntityList {
 		super();
 	}
 
-	public PlaceList(long id, String name, Privacy privacy, User creator) {
+	public PlaceList(Long id, String name, Privacy privacy, User creator) {
 		super(id, name, privacy, creator);
 	}
 
@@ -60,7 +60,7 @@ public class PlaceList extends AbstractEntityList {
 		if (getClass() != obj.getClass())
 			return false;
 		PlaceList other = (PlaceList) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 
 }

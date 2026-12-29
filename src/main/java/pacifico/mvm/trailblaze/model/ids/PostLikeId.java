@@ -12,33 +12,33 @@ public class PostLikeId implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	@Column(name = "user_id", nullable = false)
-	private long userId;
+	private Long userId;
 
 	@Column(name = "post_id", nullable = false)
-	private long postId;
+	private Long postId;
 
 	public PostLikeId() {
 		
 	}
 
-	public PostLikeId(long userId, long postId) {
+	public PostLikeId(Long userId, Long postId) {
 		this.userId = userId;
 		this.postId = postId;
 	}
 
-	public long getUserId() {
+	public Long getUserId() {
 		return userId;
 	}
 
-	public void setUserId(long userId) {
+	public void setUserId(Long userId) {
 		this.userId = userId;
 	}
 
-	public long getPostId() {
+	public Long getPostId() {
 		return postId;
 	}
 
-	public void setPostId(long postId) {
+	public void setPostId(Long postId) {
 		this.postId = postId;
 	}
 
@@ -56,7 +56,7 @@ public class PostLikeId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		PostLikeId other = (PostLikeId) obj;
-		return userId == other.userId && postId == other.postId;
+		return Objects.equals(userId, other.userId) && Objects.equals(postId, other.postId);
 	}
 
 }

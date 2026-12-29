@@ -23,7 +23,7 @@ public class Credential implements Serializable {
 	@Id
 	@JsonIgnore
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Email
 	@Column(nullable = false, unique = true)
@@ -45,14 +45,14 @@ public class Credential implements Serializable {
 		
 	}
 	
-	public Credential(long id, String email, String password, User user) {
+	public Credential(Long id, String email, String password, User user) {
 		this.id = id;
 		this.email = email;
 		this.password = password;
 		this.user = user;
 	}
 	
-	public Credential(long id, String email, String password, boolean isEmailVerified, User user) {
+	public Credential(Long id, String email, String password, boolean isEmailVerified, User user) {
 		this.id = id;
 		this.email = email;
 		this.password = password;
@@ -60,7 +60,7 @@ public class Credential implements Serializable {
 		this.user = user;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 	

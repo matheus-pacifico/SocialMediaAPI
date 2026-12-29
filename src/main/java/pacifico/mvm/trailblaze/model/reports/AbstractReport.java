@@ -18,7 +18,7 @@ public abstract class AbstractReport implements Serializable {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	protected long id;
+	protected Long id;
 	
 	@Column(length=350, nullable = false, updatable = false)
 	protected String description;
@@ -38,7 +38,7 @@ public abstract class AbstractReport implements Serializable {
 		
 	}
 
-	public AbstractReport(long id, String description, long reportedAt, ReportReason reportReason, User user) {
+	public AbstractReport(Long id, String description, long reportedAt, ReportReason reportReason, User user) {
 		this.id = id;
 		this.description = description;
 		this.reportedAt = reportedAt;
@@ -46,11 +46,11 @@ public abstract class AbstractReport implements Serializable {
 		this.user = user;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 

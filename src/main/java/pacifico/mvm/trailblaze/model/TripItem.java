@@ -18,7 +18,7 @@ public class TripItem implements Serializable {
 
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 
 	@JsonIgnoreProperties(value = {"items"}, allowSetters = true)
 	@ManyToOne(optional = false)
@@ -61,11 +61,11 @@ public class TripItem implements Serializable {
 		this.position = position;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -123,7 +123,7 @@ public class TripItem implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		TripItem other = (TripItem) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 
 }

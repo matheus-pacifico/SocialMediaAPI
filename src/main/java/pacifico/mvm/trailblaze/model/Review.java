@@ -23,7 +23,7 @@ public class Review implements Serializable {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Min(1)
 	@Max(10)
@@ -60,7 +60,7 @@ public class Review implements Serializable {
 		
 	}
 
-	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent,
+	public Review(Long id, byte rating, String comment, boolean wasPhysicallyPresent,
 			User author, Place place) {
 		this.id = id;
 		this.rating = rating;
@@ -70,7 +70,7 @@ public class Review implements Serializable {
 		this.place = place;
 	}
 
-	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent,
+	public Review(Long id, byte rating, String comment, boolean wasPhysicallyPresent,
 			User author, Place place, long createdAt) {
 		this.id = id;
 		this.rating = rating;
@@ -81,7 +81,7 @@ public class Review implements Serializable {
 		this.createdAt = createdAt;
 	}
 	
-	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent, int likes,
+	public Review(Long id, byte rating, String comment, boolean wasPhysicallyPresent, int likes,
 			int dislikes, User author, Place place) {
 		this.id = id;
 		this.rating = rating;
@@ -93,7 +93,7 @@ public class Review implements Serializable {
 		this.place = place;
 	}
 
-	public Review(long id, byte rating, String comment, boolean wasPhysicallyPresent, int likes,
+	public Review(Long id, byte rating, String comment, boolean wasPhysicallyPresent, int likes,
 			int dislikes, User author, Place place, long createdAt) {
 		this.id = id;
 		this.rating = rating;
@@ -106,11 +106,11 @@ public class Review implements Serializable {
 		this.createdAt = createdAt;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 

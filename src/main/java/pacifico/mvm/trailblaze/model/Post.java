@@ -36,7 +36,7 @@ public class Post implements Serializable {
 
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Column(nullable = false)
 	private String postCode;
@@ -97,7 +97,7 @@ public class Post implements Serializable {
 	
 	}
 
-	public Post(long id, String postCode, User user, String caption, int likeCount, int commentCount, long createdAt, boolean isNotArchived,
+	public Post(Long id, String postCode, User user, String caption, int likeCount, int commentCount, long createdAt, boolean isNotArchived,
 			Place place) {
 		this.id = id;
 		this.postCode = postCode;
@@ -111,7 +111,7 @@ public class Post implements Serializable {
 		this.medias = null;
 	}
 
-	public Post(long id, String postCode, User user, String caption, int likeCount, int commentCount, long createdAt, boolean isNotArchived,
+	public Post(Long id, String postCode, User user, String caption, int likeCount, int commentCount, long createdAt, boolean isNotArchived,
 			Place place, Set<Media> medias) {
 		this.id = id;
 		this.postCode = postCode;
@@ -125,11 +125,11 @@ public class Post implements Serializable {
 		this.medias = medias;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -259,7 +259,7 @@ public class Post implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Post other = (Post) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
     
 }

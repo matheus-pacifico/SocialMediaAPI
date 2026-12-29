@@ -18,7 +18,7 @@ public class Media implements Serializable {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 
 	@Column(unique = true, nullable = false)
 	private String path;
@@ -32,17 +32,17 @@ public class Media implements Serializable {
 		
 	}
 
-	public Media(long id, String path, Post post) {
+	public Media(Long id, String path, Post post) {
 		this.id = id;
 		this.path = path;
 		this.post = post;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -76,7 +76,7 @@ public class Media implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Media other = (Media) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 	
 }

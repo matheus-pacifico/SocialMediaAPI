@@ -12,33 +12,33 @@ public class SavedPostId implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Column(name = "saved_by_id", nullable = false)
-	private long savedByUserId;
+	private Long savedByUserId;
 
 	@Column(name = "post_id", nullable = false)
-	private long postId;
+	private Long postId;
 	
 	public SavedPostId() {
 		
 	}
 
-	public SavedPostId(long savedByUserId, long postId) {
+	public SavedPostId(Long savedByUserId, Long postId) {
 		this.savedByUserId = savedByUserId;
 		this.postId = postId;
 	}
 
-	public long getSavedByUserId() {
+	public Long getSavedByUserId() {
 		return savedByUserId;
 	}
 
-	public void setSavedByUserId(long savedByUserId) {
+	public void setSavedByUserId(Long savedByUserId) {
 		this.savedByUserId = savedByUserId;
 	}
 
-	public long getPostId() {
+	public Long getPostId() {
 		return postId;
 	}
 
-	public void setPostId(long postId) {
+	public void setPostId(Long postId) {
 		this.postId = postId;
 	}
 
@@ -56,7 +56,7 @@ public class SavedPostId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		SavedPostId other = (SavedPostId) obj;
-		return savedByUserId == other.savedByUserId && postId == other.postId;
+		return Objects.equals(savedByUserId, other.savedByUserId) && Objects.equals(postId, other.postId);
 	}
 
 }

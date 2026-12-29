@@ -12,33 +12,33 @@ public class FollowRequestId implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	@Column(name = "requester_id", nullable = false)
-	private long requesterId;
+	private Long requesterId;
 
 	@Column(name = "receiver_id", nullable = false)
-	private long receiverId;
+	private Long receiverId;
 
 	public FollowRequestId() {
 		
 	}
 
-	public FollowRequestId(long requesterId, long receiverId) {
+	public FollowRequestId(Long requesterId, Long receiverId) {
 		this.requesterId = requesterId;
 		this.receiverId = receiverId;
 	}
 
-	public long getRequesterId() {
+	public Long getRequesterId() {
 		return requesterId;
 	}
 
-	public void setRequesterId(long requesterId) {
+	public void setRequesterId(Long requesterId) {
 		this.requesterId = requesterId;
 	}
 
-	public long getReceiverId() {
+	public Long getReceiverId() {
 		return receiverId;
 	}
 
-	public void setReceiverId(long receiverId) {
+	public void setReceiverId(Long receiverId) {
 		this.receiverId = receiverId;
 	}
 
@@ -56,7 +56,7 @@ public class FollowRequestId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		FollowRequestId other = (FollowRequestId) obj;
-		return requesterId == other.requesterId && receiverId == other.receiverId;
+		return Objects.equals(requesterId, other.requesterId) && Objects.equals(receiverId, other.receiverId);
 	}
 
 }

@@ -12,33 +12,33 @@ public class UserPlaceStatusId implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	@Column(name = "user_id", nullable = false)
-	private long userId;
+	private Long userId;
 
 	@Column(name = "place_id", nullable = false)
-	private long placeId;
+	private Long placeId;
 
 	public UserPlaceStatusId() {
 
 	}
 
-	public UserPlaceStatusId(long userId, long placeId) {
+	public UserPlaceStatusId(Long userId, Long placeId) {
 		this.userId = userId;
 		this.placeId = placeId;
 	}
 
-	public long getUserId() {
+	public Long getUserId() {
 		return userId;
 	}
 
-	public void setUserId(long userId) {
+	public void setUserId(Long userId) {
 		this.userId = userId;
 	}
 
-	public long getPlaceId() {
+	public Long getPlaceId() {
 		return placeId;
 	}
 
-	public void setPlaceId(long placeId) {
+	public void setPlaceId(Long placeId) {
 		this.placeId = placeId;
 	}
 
@@ -56,7 +56,7 @@ public class UserPlaceStatusId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		UserPlaceStatusId other = (UserPlaceStatusId) obj;
-		return userId == other.userId && placeId == other.placeId;
+		return Objects.equals(userId, other.userId) && Objects.equals(placeId, other.placeId);
 	}
 
 }

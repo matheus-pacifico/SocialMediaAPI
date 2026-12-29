@@ -17,7 +17,7 @@ public abstract class AbstractEntityList implements Serializable {
 
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	protected long id;
+	protected Long id;
 	
 	@Column(length = 42, nullable = false)
 	protected String name;
@@ -34,18 +34,18 @@ public abstract class AbstractEntityList implements Serializable {
 		
 	}
 
-	public AbstractEntityList(long id, String name, Privacy privacy, User creator) {
+	public AbstractEntityList(Long id, String name, Privacy privacy, User creator) {
 		this.id = id;
 		this.name = name;
 		this.privacy = privacy;
 		this.creator = creator;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 

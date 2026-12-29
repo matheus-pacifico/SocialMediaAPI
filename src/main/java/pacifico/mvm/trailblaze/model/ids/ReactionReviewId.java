@@ -12,33 +12,33 @@ public class ReactionReviewId implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Column(name = "user_id", nullable = false)
-    private long userId;
+    private Long userId;
 
     @Column(name = "rate_id", nullable = false)
-    private long reviewId;
+    private Long reviewId;
 	
 	public ReactionReviewId() {
 			
 	}
 
-	public ReactionReviewId(long userId, long reviewId) {
+	public ReactionReviewId(Long userId, Long reviewId) {
 		this.userId = userId;
 		this.reviewId = reviewId;
 	}
 
-	public long getUserId() {
+	public Long getUserId() {
 		return userId;
 	}
 
-	public void setUserId(long userId) {
+	public void setUserId(Long userId) {
 		this.userId = userId;
 	}
 
-	public long getReviewId() {
+	public Long getReviewId() {
 		return reviewId;
 	}
 
-	public void setReviewId(long reviewId) {
+	public void setReviewId(Long reviewId) {
 		this.reviewId = reviewId;
 	}
 
@@ -56,7 +56,7 @@ public class ReactionReviewId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		ReactionReviewId other = (ReactionReviewId) obj;
-		return userId == other.userId && reviewId == other.reviewId;
+		return Objects.equals(userId, other.userId) && Objects.equals(reviewId, other.reviewId);
 	}
 
 }

@@ -19,7 +19,7 @@ public final class CommentReport extends AbstractReport {
 		super();
 	}
 	
-	public CommentReport(long id, String description, long reportedAt, ReportReason reportReason, User user, Comment comment) {
+	public CommentReport(Long id, String description, long reportedAt, ReportReason reportReason, User user, Comment comment) {
 		super(id, description, reportedAt, reportReason, user);
 		this.comment = comment;
 	}
@@ -46,7 +46,7 @@ public final class CommentReport extends AbstractReport {
 		if (getClass() != obj.getClass())
 			return false;
 		CommentReport other = (CommentReport) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 	
 }

@@ -19,7 +19,7 @@ public class BugReport implements Serializable {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Column(length=350, updatable = false, nullable = false)
 	private String description;
@@ -39,7 +39,7 @@ public class BugReport implements Serializable {
 	
 	}
 
-	public BugReport(long id, String description, long reportedAt, BugType bugType, User user) {
+	public BugReport(Long id, String description, long reportedAt, BugType bugType, User user) {
 		this.id = id;
 		this.description = description;
 		this.reportedAt = reportedAt;
@@ -47,11 +47,11 @@ public class BugReport implements Serializable {
 		this.user = user;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -101,7 +101,7 @@ public class BugReport implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		BugReport other = (BugReport) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 	
 }

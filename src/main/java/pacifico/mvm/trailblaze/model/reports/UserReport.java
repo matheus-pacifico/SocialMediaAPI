@@ -18,7 +18,7 @@ public final class UserReport extends AbstractReport {
 		super();
 	}
 
-	public UserReport(long id, String description, long reportedAt, ReportReason reportReason, User user, User reportedUser) {
+	public UserReport(Long id, String description, long reportedAt, ReportReason reportReason, User user, User reportedUser) {
 		super(id, description, reportedAt, reportReason, user);
 		this.reportedUser = reportedUser;
 	}
@@ -45,7 +45,7 @@ public final class UserReport extends AbstractReport {
 		if (getClass() != obj.getClass())
 			return false;
 		UserReport other = (UserReport) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 
 }

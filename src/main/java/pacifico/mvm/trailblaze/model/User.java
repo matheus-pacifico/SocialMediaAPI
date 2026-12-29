@@ -32,7 +32,7 @@ public class User implements Serializable {
 	@Id
 	@JsonProperty(access = Access.WRITE_ONLY)
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Column(length = 30, unique = true, nullable = false)
 	private String username;
@@ -142,7 +142,7 @@ public class User implements Serializable {
 		
 	}
 
-	public User(long id, String username, String name, String photoPath, 
+	public User(Long id, String username, String name, String photoPath,
 			long createdAt, Gender gender, Credential credential) {
 		this.id = id;
 		this.username = username;
@@ -153,11 +153,11 @@ public class User implements Serializable {
 		this.credential = credential;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 

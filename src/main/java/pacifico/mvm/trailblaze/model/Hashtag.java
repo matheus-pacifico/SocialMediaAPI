@@ -25,7 +25,7 @@ public class Hashtag implements Serializable {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Column(length = 30, nullable = false)
 	private String tag;
@@ -47,14 +47,14 @@ public class Hashtag implements Serializable {
 	)
 	private Set<Post> posts;
 
-	public Hashtag(long id, String tag, @Min(0) int postCount, Set<Post> posts) {
+	public Hashtag(Long id, String tag, @Min(0) int postCount, Set<Post> posts) {
 		this.id = id;
 		this.tag = tag;
 		this.postCount = postCount;
 		this.posts = posts;
 	}
 
-	public Hashtag(long id, String tag, @Min(0) int postCount) {
+	public Hashtag(Long id, String tag, @Min(0) int postCount) {
 		this.id = id;
 		this.tag = tag;
 		this.postCount = postCount;
@@ -64,11 +64,11 @@ public class Hashtag implements Serializable {
 		
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -110,7 +110,7 @@ public class Hashtag implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Hashtag other = (Hashtag) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 	
 }

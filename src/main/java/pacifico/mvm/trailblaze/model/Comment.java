@@ -25,7 +25,7 @@ public class Comment implements Serializable {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Column(length = 450, updatable = false, nullable = false)
 	private String content;
@@ -70,7 +70,7 @@ public class Comment implements Serializable {
 		
 	}
 
-	public Comment(long id, String content, User user, long createdAt, Post post) {
+	public Comment(Long id, String content, User user, long createdAt, Post post) {
 		this.id = id;
 		this.content = content;
 		this.user = user;
@@ -80,7 +80,7 @@ public class Comment implements Serializable {
 		this.parentComment = null;
 	}
 	
-	public Comment(long id, String content, User user, long createdAt, Comment rootComment, Comment parentComment) {
+	public Comment(Long id, String content, User user, long createdAt, Comment rootComment, Comment parentComment) {
 		this.id = id;
 		this.content = content;
 		this.user = user;
@@ -90,7 +90,7 @@ public class Comment implements Serializable {
 		this.parentComment = parentComment;
 	}
 	
-	public Comment(long id, String content, int likes, int dislikes, long createdAt, User user,
+	public Comment(Long id, String content, int likes, int dislikes, long createdAt, User user,
 			Post post) {
 		this.id = id;
 		this.content = content;
@@ -103,7 +103,7 @@ public class Comment implements Serializable {
 		this.parentComment = null;
 	}
 
-	public Comment(long id, String content, int likes, int dislikes, long createdAt, User user, Comment rootComment, Comment parentComment) {
+	public Comment(Long id, String content, int likes, int dislikes, long createdAt, User user, Comment rootComment, Comment parentComment) {
 		this.id = id;
 		this.content = content;
 		this.likes = likes;
@@ -115,11 +115,11 @@ public class Comment implements Serializable {
 		this.post = null;
 	}
 	
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 	
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 

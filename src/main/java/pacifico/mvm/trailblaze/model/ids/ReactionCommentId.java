@@ -12,33 +12,33 @@ public class ReactionCommentId implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Column(name = "user_id", nullable = false)
-	private long userId;
+	private Long userId;
 
 	@Column(name = "comment_id", nullable = false)
-	private long commentId;
+	private Long commentId;
 	
 	public ReactionCommentId() {
 
 	}
 
-	public ReactionCommentId(long userId, long commentId) {
+	public ReactionCommentId(Long userId, Long commentId) {
 		this.userId = userId;
 		this.commentId = commentId;
 	}
 
-	public long getUserId() {
+	public Long getUserId() {
 		return userId;
 	}
 
-	public void setUserId(long userId) {
+	public void setUserId(Long userId) {
 		this.userId = userId;
 	}
 
-	public long getCommentId() {
+	public Long getCommentId() {
 		return commentId;
 	}
 
-	public void setCommentId(long commentId) {
+	public void setCommentId(Long commentId) {
 		this.commentId = commentId;
 	}
 
@@ -56,7 +56,7 @@ public class ReactionCommentId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		ReactionCommentId other = (ReactionCommentId) obj;
-		return userId == other.userId && commentId == other.commentId;
+		return Objects.equals(userId, other.userId) && Objects.equals(commentId, other.commentId);
 	}
 
 }

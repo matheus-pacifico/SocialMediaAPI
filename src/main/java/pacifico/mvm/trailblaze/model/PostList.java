@@ -34,7 +34,7 @@ public class PostList extends AbstractEntityList {
 		super();
 	}
 
-	public PostList(long id, String name, Privacy privacy, User creator) {
+	public PostList(Long id, String name, Privacy privacy, User creator) {
 		super(id, name, privacy, creator);
 	}
 
@@ -60,7 +60,7 @@ public class PostList extends AbstractEntityList {
 		if (getClass() != obj.getClass())
 			return false;
 		PostList other = (PostList) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 
 }

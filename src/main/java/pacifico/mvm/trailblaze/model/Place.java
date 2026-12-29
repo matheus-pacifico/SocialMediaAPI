@@ -32,7 +32,7 @@ public class Place implements Serializable {
 	
 	@Id
 	@Column(columnDefinition = "BIGINT DEFAULT next_id()", insertable = false, updatable = false)
-	private long id;
+	private Long id;
 	
 	@Min(-90) @Max(90)
 	@Column(precision = 8, scale = 6, nullable = false)
@@ -79,30 +79,30 @@ public class Place implements Serializable {
 	
 	}
 	
-	public Place(long id, BigDecimal latitude, BigDecimal longitude) {
+	public Place(Long id, BigDecimal latitude, BigDecimal longitude) {
 		this.id = id;
 		this.latitude = latitude;
 		this.longitude = longitude;
 	}
 	
-	public Place(long id, BigDecimal latitude, BigDecimal longitude, String name) {
+	public Place(Long id, BigDecimal latitude, BigDecimal longitude, String name) {
 		this.id = id;
 		this.latitude = latitude;
 		this.longitude = longitude;
 		this.name = name;
 	}
 
-	public Place(long id, BigDecimal latitude, BigDecimal longitude, String name, String provider, String providerPlaceId) {
+	public Place(Long id, BigDecimal latitude, BigDecimal longitude, String name, String provider, String providerPlaceId) {
 		this(id, latitude, longitude, name);
 		this.provider = provider;
 		this.providerPlaceId = providerPlaceId;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -192,7 +192,7 @@ public class Place implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Place other = (Place) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 
 }

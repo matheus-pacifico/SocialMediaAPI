@@ -19,7 +19,7 @@ public final class PostReport extends AbstractReport {
 		super();
 	}
 
-	public PostReport(long id, String description, long reportedAt, ReportReason reportReason, User user, Post post) {
+	public PostReport(Long id, String description, long reportedAt, ReportReason reportReason, User user, Post post) {
 		super(id, description, reportedAt, reportReason, user);
 		this.post = post;
 	}
@@ -46,7 +46,7 @@ public final class PostReport extends AbstractReport {
 		if (getClass() != obj.getClass())
 			return false;
 		PostReport other = (PostReport) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
 
 }

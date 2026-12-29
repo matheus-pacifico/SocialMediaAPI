@@ -92,7 +92,7 @@ public class PostLike implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		PostLike other = (PostLike) obj;
-		return id == other.id;
+		return Objects.equals(id, other.id);
 	}
     
 }
