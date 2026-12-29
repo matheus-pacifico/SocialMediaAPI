@@ -16,10 +16,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
-import jakarta.persistence.Table;
 
 @Entity
-@Table(schema = "places")
 public class Tour implements Serializable {
 
 	private static final long serialVersionUID = 1L;
