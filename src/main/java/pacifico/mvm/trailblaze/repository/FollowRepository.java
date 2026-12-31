@@ -15,7 +15,7 @@ public class FollowRepository {
     public FollowResult follow(Long requesterId, Long receiverId) {
 
         Number result = (Number) entityManager
-            .createNativeQuery("SELECT public.follow(:requesterId, :receiverId)")
+            .createNativeQuery("SELECT follow(:requesterId, :receiverId)")
             .setParameter("requesterId", requesterId)
             .setParameter("receiverId", receiverId)
             .getSingleResult();
