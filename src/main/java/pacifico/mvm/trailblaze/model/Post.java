@@ -13,7 +13,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
@@ -78,7 +77,7 @@ public class Post implements Serializable {
 	private Tour exclusiveTour;
 
 	@JsonIgnoreProperties(value = {"post"}, allowSetters = true)
-	@OneToMany(mappedBy = "post", fetch = FetchType.EAGER)
+	@OneToMany(mappedBy = "post")
 	private Set<Media> medias = new HashSet<>();
 	
 	@JsonIgnoreProperties(value = {"post"}, allowSetters = true)
