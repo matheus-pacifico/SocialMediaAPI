@@ -194,7 +194,8 @@ public class UsernameValidator implements ConstraintValidator<Username, CharSequ
 			"twitter",
 			"user",
 			"users",
-			"x")
+			"x",
+			"your_activity")
 		);
 	}
 
