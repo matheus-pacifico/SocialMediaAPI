@@ -12,26 +12,26 @@ public class FollowRepository {
     @PersistenceContext
     private EntityManager entityManager;
 
-    public FollowResult follow(Long requesterId, Long receiverId) {
+    public CreateFollowResult follow(Long requesterId, Long receiverId) {
 
         Number result = (Number) entityManager
-            .createNativeQuery("SELECT follow(:requesterId, :receiverId)")
+            .createNativeQuery("SELECT create_follow(:requesterId, :receiverId)")
             .setParameter("requesterId", requesterId)
             .setParameter("receiverId", receiverId)
             .getSingleResult();
 
-        return FollowResult.fromCode(result.intValue());
+        return CreateFollowResult.fromCode(result.intValue());
     }
 
-    public AcceptRequestResult acceptRequest(Long requesterId, Long receiverId) {
+    public ApproveRequestResult approveRequest(Long requesterId, Long receiverId) {
 
         Number result = (Number) entityManager
-            .createNativeQuery("SELECT accept_follow_request(:requesterId, :receiverId)")
+            .createNativeQuery("SELECT approve_follow_request(:requesterId, :receiverId)")
             .setParameter("requesterId", requesterId)
             .setParameter("receiverId", receiverId)
             .getSingleResult();
 
-        return AcceptRequestResult.fromCode(result.intValue());
+        return ApproveRequestResult.fromCode(result.intValue());
     }
 
     public DeleteRequestResult deleteRequest(Long requesterId, Long receiverId) {
@@ -45,7 +45,7 @@ public class FollowRepository {
         return DeleteRequestResult.fromCode(result.intValue());
     }
 
-    public enum FollowResult {
+    public enum CreateFollowResult {
         FOLLOWING(0),
         REQUESTED(1),
         ALREADY_FOLLOWING(2),
@@ -54,7 +54,7 @@ public class FollowRepository {
 
         private final int code;
 
-        FollowResult(int code) {
+        CreateFollowResult(int code) {
             this.code = code;
         }
 
@@ -62,15 +62,15 @@ public class FollowRepository {
             return code;
         }
 
-        public static FollowResult fromCode(int code) {
-            for (FollowResult result : values()) {
+        public static CreateFollowResult fromCode(int code) {
+            for (CreateFollowResult result : values()) {
                 if (result.code == code) return result;
             }
-            throw new IllegalArgumentException("Invalid FollowResult code: " + code);
+            throw new IllegalArgumentException("Invalid CreateFollowResult code: " + code);
         }
     }
 
-    public enum AcceptRequestResult {
+    public enum ApproveRequestResult {
         ACCEPTED(0),
         REQUEST_NOT_FOUND(1),
         ALREADY_FOLLOWING(2),
@@ -78,7 +78,7 @@ public class FollowRepository {
 
         private final int code;
 
-        AcceptRequestResult(int code) {
+        ApproveRequestResult(int code) {
             this.code = code;
         }
 
@@ -86,11 +86,11 @@ public class FollowRepository {
             return code;
         }
 
-        public static AcceptRequestResult fromCode(int code) {
-            for (AcceptRequestResult result : values()) {
+        public static ApproveRequestResult fromCode(int code) {
+            for (ApproveRequestResult result : values()) {
                 if (result.code == code) return result;
             }
-            throw new IllegalArgumentException("Invalid AcceptRequestResult code: " + code);
+            throw new IllegalArgumentException("Invalid ApproveRequestResult code: " + code);
         }
     }
 
