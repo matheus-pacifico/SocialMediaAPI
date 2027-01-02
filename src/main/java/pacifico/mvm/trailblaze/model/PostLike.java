@@ -78,6 +78,14 @@ public class PostLike implements Serializable {
 		this.post = post;
 	}
 
+	public long getLikedAt() {
+		return likedAt;
+	}
+
+	public void setLikedAt(long likedAt) {
+		this.likedAt = likedAt;
+	}
+
 	@Override
 	public int hashCode() {
 		return Objects.hash(id);

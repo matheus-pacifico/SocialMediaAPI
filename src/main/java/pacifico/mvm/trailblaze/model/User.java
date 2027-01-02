@@ -80,8 +80,8 @@ public class User implements Serializable {
 	private List<Review> reviews;
 	
 	@JsonIgnoreProperties(value = {"user"}, allowSetters = true)
-	@OneToMany(mappedBy = "user")
-	private List<ReactionComment> reactionComments = new ArrayList<>();
+	@OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
+	private List<CommentLike> commentLikes = new ArrayList<>();
 	
 	@JsonIgnoreProperties(ignoreUnknown = true, value = {"id", "followed"})
 	@OneToMany(mappedBy = "followed", cascade = CascadeType.REMOVE)
@@ -226,7 +226,6 @@ public class User implements Serializable {
 		this.comments = comments;
 	}
 
-
 	public List<Notification> getNotifications() {
 		return notifications;
 	}
@@ -243,12 +242,12 @@ public class User implements Serializable {
 		this.reviews = reviews;
 	}
 
-	public List<ReactionComment> getReactionComments() {
-		return reactionComments;
+	public List<CommentLike> getCommentLikes() {
+		return commentLikes;
 	}
 
-	public void setReactionComments(List<ReactionComment> reactionComments) {
-		this.reactionComments = reactionComments;
+	public void setCommentLikes(List<CommentLike> commentLikes) {
+		this.commentLikes = commentLikes;
 	}
 
 	public List<UserFollows> getFollowers() {

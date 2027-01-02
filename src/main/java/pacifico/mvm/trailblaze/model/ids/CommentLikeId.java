@@ -7,21 +7,21 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public class ReactionCommentId implements Serializable {
+public class CommentLikeId implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	@Column(name = "user_id", nullable = false)
 	private Long userId;
 
 	@Column(name = "comment_id", nullable = false)
 	private Long commentId;
-	
-	public ReactionCommentId() {
+
+	public CommentLikeId() {
 
 	}
 
-	public ReactionCommentId(Long userId, Long commentId) {
+	public CommentLikeId(Long userId, Long commentId) {
 		this.userId = userId;
 		this.commentId = commentId;
 	}
@@ -55,7 +55,7 @@ public class ReactionCommentId implements Serializable {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		ReactionCommentId other = (ReactionCommentId) obj;
+		CommentLikeId other = (CommentLikeId) obj;
 		return Objects.equals(userId, other.userId) && Objects.equals(commentId, other.commentId);
 	}
 
