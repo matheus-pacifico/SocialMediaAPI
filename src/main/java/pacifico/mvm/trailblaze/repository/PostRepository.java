@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import pacifico.mvm.trailblaze.model.Post;
+import pacifico.mvm.trailblaze.projection.PostManagementProjection;
 import pacifico.mvm.trailblaze.projection.PostProjection;
 
 @Repository
@@ -302,6 +303,85 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     """, nativeQuery = true)
     Slice<PostProjection> findPostsByHashtagOrderByRelevance(
         @Param("hashtag") String hashtag,
+        Pageable pageable
+    );
+
+    @Query(value = """
+        SELECT
+            p.id AS "id",
+            p.post_code AS "postCode",
+            p.caption,
+            p.like_count AS "likeCount",
+            p.comment_count AS "commentCount",
+            p.created_at AS "createdAt",
+
+            pl.id AS "placeId",
+            pl.name AS "placeName",
+
+            tr.id AS "exclusiveTripId",
+            tr.name AS "exclusiveTripName",
+
+            to.id AS "exclusiveTourId",
+            to.name AS "exclusiveTourName",
+
+            COALESCE(
+                ARRAY_AGG(m.path ORDER BY m.id)
+                    FILTER (WHERE m.path IS NOT NULL),
+                '{}'
+            ) AS medias
+        FROM post p
+        LEFT JOIN place pl ON pl.id = p.place_id
+        LEFT JOIN trip tr ON tr.id = p.exclusive_trip_id
+        LEFT JOIN tour to ON to.id = p.exclusive_tour_id
+        LEFT JOIN media m ON m.post_id = p.id
+        WHERE p.user_id = :userId
+        AND p.is_not_archived = FALSE
+        GROUP BY p.id, pl.id, tr.id, to.id
+        ORDER BY p.created_at DESC, p.id DESC
+    """, nativeQuery = true)
+    Slice<PostManagementProjection> findArchivedPosts(
+        @Param("userId") Long userId,
+        Pageable pageable
+    );
+
+    @Query(value = """
+        SELECT
+            p.id AS "id",
+            p.post_code AS "postCode",
+            p.caption,
+            p.like_count AS "likeCount",
+            p.comment_count AS "commentCount",
+            p.created_at AS "createdAt",
+
+            pl.id AS "placeId",
+            pl.name AS "placeName",
+
+            tr.id AS "exclusiveTripId",
+            tr.name AS "exclusiveTripName",
+
+            to.id AS "exclusiveTourId",
+            to.name AS "exclusiveTourName",
+
+            COALESCE(
+                ARRAY_AGG(m.path ORDER BY m.id)
+                    FILTER (WHERE m.path IS NOT NULL),
+                '{}'
+            ) AS medias
+        FROM post p
+        LEFT JOIN place pl ON pl.id = p.place_id
+        LEFT JOIN trip tr ON tr.id = p.exclusive_trip_id
+        LEFT JOIN tour to ON to.id = p.exclusive_tour_id
+        LEFT JOIN media m ON m.post_id = p.id
+        WHERE p.user_id = :userId
+        AND p.is_not_archived = TRUE
+        AND (:startTimestamp IS NULL OR p.created_at >= :startTimestamp)
+        AND (:endTimestamp IS NULL OR p.created_at < :endTimestamp)
+        GROUP BY p.id, pl.id, tr.id, to.id
+        """, nativeQuery = true)
+    Slice<PostManagementProjection> findActivePosts(
+        @Param("userId") Long userId,
+        @Param("startTimestamp") Long startTimestamp,
+        @Param("endTimestamp") Long endTimestamp,
         Pageable pageable
     );
 
